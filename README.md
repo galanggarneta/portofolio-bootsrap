@@ -7,9 +7,9 @@
 ![Multilingual](https://img.shields.io/badge/Bahasa-ID_EN_JP-514135?style=for-the-badge)
 ## Deskripsi Project
 
-Website portofolio digital interaktif milik **Galang Garneta** (Siswa Kelas 11 SMKN 1 Blitar) yang dirancang untuk menampilkan profil, rekam jejak keahlian, sertifikasi, serta karya di bidang **Networking** dan **Web Development**. 
+Website portofolio digital interaktif milik **Galang Garneta** yang dirancang untuk menampilkan profil, rekam jejak keahlian, sertifikasi, serta karya di bidang **Networking** dan **Web Development**. 
 
-Mengusung palet warna *aesthetic earthy* (*cream, sand, taupe, mocha,* hingga *espresso*), website ini dibangun dengan arsitektur *frontend* statis yang terstruktur dalam 3 file terpisah (`index.html`, `style.css`, dan `script.js`) sehingga ringan, responsif di berbagai ukuran layar, dan siap di-*deploy* langsung menggunakan **GitHub Pages**.
+Mengusung palet warna *aesthetic earthy* (*cream, sand, taupe, mocha,* hingga *espresso*), website ini dibangun dengan arsitektur *frontend* statis yang terstruktur dalam 3 file terpisah (`index.html`, `style.css`, dan `script.js`) sehingga ringan, responsif di berbagai ukuran layar.
 
 ### Fitur Utama
 * **Halaman Pembuka Interaktif ("Mulai" Gate):** *Splash screen* sebelum memasuki portofolio dengan tombol **Mulai** bergaya *playful* yang bergerak menghindar saat didekati kursor sebanyak 3 kali sebelum diam untuk diklik.
