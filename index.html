@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galang Garneta — IT & Web Development Portfolio</title>
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts (Latin + Japanese Noto Sans JP) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Custom Theme CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="lock-scroll" data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="100" tabindex="0">
+
+  <!-- =========================================================
+       1. HALAMAN "MULAI" (BOOTSTRAP CARD + DROPDOWN + BUTTON)
+       ========================================================= -->
+  <section id="start-screen" class="d-flex align-items-center justify-content-center p-3" aria-label="Welcome Screen">
+    <div class="card splash-card rounded-4 shadow-lg border p-4 p-md-5 text-center">
+      <div class="card-body p-0">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <span class="badge rounded-pill splash-badge px-3 py-2">
+            <i class="bi bi-stars me-1"></i>
+            <span data-i18n="splash_badge">Portofolio Digital</span>
+          </span>
+
+          <!-- Bootstrap Dropdown 3 Bahasa -->
+          <div class="dropdown">
+            <button class="btn btn-sm lang-toggle-btn rounded-pill px-3 dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-translate me-1"></i>
+              <span class="current-lang-code">ID</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-earth shadow-sm rounded-4 p-2">
+              <li><button class="dropdown-item rounded-3 active" type="button" data-lang="id" onclick="setLanguage('id')">🇮🇩 Indonesia (ID)</button></li>
+              <li><button class="dropdown-item rounded-3" type="button" data-lang="en" onclick="setLanguage('en')">🇺🇸 English (EN)</button></li>
+              <li><button class="dropdown-item rounded-3" type="button" data-lang="ja" onclick="setLanguage('ja')">🇯🇵 日本語 (JP)</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="text-uppercase fw-semibold small mb-2 splash-kicker" data-i18n="splash_welcome">
+          Selamat Datang di Ruang Karya
+        </p>
+        <h1 class="display-4 fw-bold mb-3 splash-name">GALANG GARNETA</h1>
+        <p class="mb-3 mx-auto splash-desc" data-i18n="splash_desc">
+          Eksplorasi perjalanan saya di dunia Networking, Cisco, MikroTik, Web Development (Bootstrap), serta rekayasa Hardware & Software.
+        </p>
+
+        <!-- Teks reaksi mainan saat tombol menghindar -->
+        <p id="splashPlayHint" class="splash-play-hint small fw-semibold mb-2">
+          Arahkan kursor dan klik tombol di bawah untuk masuk
+        </p>
+
+        <!-- Arena gerak tombol "Mulai" -->
+        <div class="mulai-arena d-flex align-items-center justify-content-center" id="mulaiArena">
+          <button type="button" class="btn btn-lg btn-mulai rounded-pill px-5 py-3 shadow" id="btnMulai" onclick="enterPortfolio()">
+            <span data-i18n="splash_btn">Mulai</span>
+            <i class="bi bi-arrow-right-circle ms-2"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. NAVBAR BOOTSTRAP 5
+       ========================================================= -->
+  <nav class="navbar navbar-expand-lg navbar-aesthetic fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home">GALANG<span>.</span></a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link active" href="#home" data-i18n="nav_home">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about" data-i18n="nav_about">Tentang Saya</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects" data-i18n="nav_projects">Projek</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills" data-i18n="nav_skills">Keahlian</a></li>
+          <li class="nav-item"><a class="nav-link" href="#certificates" data-i18n="nav_certs">Sertifikat</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact" data-i18n="nav_contact">Kontak</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <!-- Bootstrap Dropdown 3 Bahasa -->
+            <div class="dropdown">
+              <button class="btn btn-sm lang-toggle-btn rounded-pill px-3 dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-globe2 me-1"></i>
+                <span class="current-lang-code">ID</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end dropdown-menu-earth shadow-sm rounded-4 p-2">
+                <li><button class="dropdown-item rounded-3 active" type="button" data-lang="id" onclick="setLanguage('id')">🇮🇩 Indonesia (ID)</button></li>
+                <li><button class="dropdown-item rounded-3" type="button" data-lang="en" onclick="setLanguage('en')">🇺🇸 English (EN)</button></li>
+                <li><button class="dropdown-item rounded-3" type="button" data-lang="ja" onclick="setLanguage('ja')">🇯🇵 日本語 (JP)</button></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       3. HERO SECTION (BOOTSTRAP GRID + PROGRESS + CARD)
+       ========================================================= -->
+  <header id="home" class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <!-- BAGIAN KIRI -->
+        <div class="col-lg-7 order-2 order-lg-1">
+          <span class="badge rounded-pill hero-tag px-3 py-2 mb-3" data-i18n="hero_greeting">Halo, Saya</span>
+          <h1 class="hero-title fw-bold mb-2">GALANG GARNETA</h1>
+          <p class="lead mb-3 hero-subtitle" data-i18n="hero_intro">
+            Pelajar & pegiat teknologi informasi dengan minat kuat pada infrastruktur jaringan dan pengembangan web modern.
+          </p>
+
+          <!-- AUTO-SCROLL REEL BIDANG KEAHLIAN -->
+          <div class="card reel-wrapper rounded-4 shadow-lg overflow-hidden mt-4">
+            <!-- Bootstrap Progress Bar -->
+            <div class="progress rounded-0 reel-progress-track">
+              <div class="progress-bar reel-progress-bar" id="reelProgressBar" role="progressbar" aria-label="Slide timer"></div>
+            </div>
+
+            <div class="card-header reel-header-bar d-flex justify-content-between align-items-center py-2 px-3">
+              <span>
+                <i class="bi bi-play-circle-fill me-1"></i>
+                <span data-i18n="reel_hint">Sorotan Bidang Keahlian</span>
+              </span>
+              <span id="reelCounter" class="badge rounded-pill bg-light text-dark">01 / 06</span>
+            </div>
+
+            <div class="reel-snap-container" id="expertiseReel">
+              <!-- Slide 1: Networking -->
+              <div class="reel-slide d-flex flex-column justify-content-center">
+                <div class="reel-icon-box rounded-3 d-inline-flex align-items-center justify-content-center mb-3">
+                  <i class="bi bi-diagram-3"></i>
+                </div>
+                <h3 class="h4 fw-bold mb-1">1. Networking</h3>
+                <p class="mb-0 small reel-desc" data-i18n="reel_1">
+                  Perancangan topologi jaringan lokal (LAN/WAN), manajemen alamat IP, subnetting, serta analisis konektivitas antar perangkat secara efisien.
+                </p>
+              </div>
+
+              <!-- Slide 2: Web Development -->
+              <div class="reel-slide d-flex flex-column justify-content-center">
+                <div class="reel-icon-box rounded-3 d-inline-flex align-items-center justify-content-center mb-3">
+                  <i class="bi bi-code-slash"></i>
+                </div>
+                <h3 class="h4 fw-bold mb-1">2. Web Development</h3>
+                <p class="mb-0 small reel-desc" data-i18n="reel_2">
+                  Membangun aplikasi web responsif menggunakan HTML, CSS, Bootstrap 5, dan JavaScript untuk kebutuhan kasir, akuntansi, dan layanan.
+                </p>
+              </div>
+
+              <!-- Slide 3: Cisco -->
+              <div class="reel-slide d-flex flex-column justify-content-center">
+                <div class="reel-icon-box rounded-3 d-inline-flex align-items-center justify-content-center mb-3">
+                  <i class="bi bi-hdd-network"></i>
+                </div>
+                <h3 class="h4 fw-bold mb-1">3. Cisco</h3>
+                <p class="mb-0 small reel-desc" data-i18n="reel_3">
+                  Konfigurasi perangkat switch dan router Cisco, segmentasi jaringan menggunakan VLAN, Inter-VLAN Routing, serta simulasi arsitektur enterprise.
+                </p>
+              </div>
+
+              <!-- Slide 4: MikroTik -->
+              <div class="reel-slide d-flex flex-column justify-content-center">
+                <div class="reel-icon-box rounded-3 d-inline-flex align-items-center justify-content-center mb-3">
+                  <i class="bi bi-router"></i>
+                </div>
+                <h3 class="h4 fw-bold mb-1">4. MikroTik</h3>
+                <p class="mb-0 small reel-desc" data-i18n="reel_4">
+                  Administrasi RouterOS melalui Winbox: pengaturan DHCP, Firewall NAT, manajemen bandwidth (Queue), serta sistem login Hotspot.
+                </p>
+              </div>
+
+              <!-- Slide 5: Hardware -->
+              <div class="reel-slide d-flex flex-column justify-content-center">
+                <div class="reel-icon-box rounded-3 d-inline-flex align-items-center justify-content-center mb-3">
+                  <i class="bi bi-cpu"></i>
+                </div>
+                <h3 class="h4 fw-bold mb-1">5. Hardware</h3>
+                <p class="mb-0 small reel-desc" data-i18n="reel_5">
+                  Perakitan komputer, diagnosa kerusakan komponen, perawatan perangkat keras, serta instalasi infrastruktur kabel jaringan.
+                </p>
+              </div>
+
+              <!-- Slide 6: Software -->
+              <div class="reel-slide d-flex flex-column justify-content-center">
+                <div class="reel-icon-box rounded-3 d-inline-flex align-items-center justify-content-center mb-3">
+                  <i class="bi bi-window-stack"></i>
+                </div>
+                <h3 class="h4 fw-bold mb-1">6. Software</h3>
+                <p class="mb-0 small reel-desc" data-i18n="reel_6">
+                  Instalasi sistem operasi, pengelolaan basis data (database), serta pengembangan perangkat lunak berbasis web yang ramah pengguna.
+                </p>
+              </div>
+            </div>
+
+            <!-- Kontrol Navigasi Reel -->
+            <div class="reel-controls d-flex flex-column align-items-center gap-1">
+              <button type="button" class="btn btn-sm reel-nav-btn rounded-circle p-0" onclick="manualStepReel(-1)" title="Sebelumnya">
+                <i class="bi bi-chevron-up"></i>
+              </button>
+              <div class="reel-dots d-flex flex-column gap-1 my-1" id="reelDots">
+                <button type="button" class="reel-dot active" onclick="manualGoToReel(0)" aria-label="Slide 1"></button>
+                <button type="button" class="reel-dot" onclick="manualGoToReel(1)" aria-label="Slide 2"></button>
+                <button type="button" class="reel-dot" onclick="manualGoToReel(2)" aria-label="Slide 3"></button>
+                <button type="button" class="reel-dot" onclick="manualGoToReel(3)" aria-label="Slide 4"></button>
+                <button type="button" class="reel-dot" onclick="manualGoToReel(4)" aria-label="Slide 5"></button>
+                <button type="button" class="reel-dot" onclick="manualGoToReel(5)" aria-label="Slide 6"></button>
+              </div>
+              <button type="button" class="btn btn-sm reel-nav-btn rounded-circle p-0" onclick="manualStepReel(1)" title="Berikutnya">
+                <i class="bi bi-chevron-down"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tombol Aksi Cepat Bootstrap -->
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="#projects" class="btn btn-earth-primary rounded-3 px-4 py-2 shadow-sm">
+              <i class="bi bi-folder2-open me-2"></i>
+              <span data-i18n="btn_view_projects">Lihat Projek Saya</span>
+            </a>
+            <a href="#contact" class="btn btn-earth-outline rounded-3 px-4 py-2">
+              <i class="bi bi-envelope me-2"></i>
+              <span data-i18n="btn_contact_me">Hubungi Saya</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- BAGIAN KANAN: FOTO PP.JPEG -->
+        <div class="col-lg-5 order-1 order-lg-2">
+          <div class="profile-frame-wrapper mx-auto">
+            <div class="profile-backdrop-shape rounded-4"></div>
+            <div class="card profile-img-card rounded-4 shadow-lg overflow-hidden">
+              <img
+                src="pp.jpeg"
+                class="w-100 h-100 object-fit-cover"
+                alt="Foto Profil Galang Garneta"
+                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22500%22 viewBox=%220 0 400 500%22><rect width=%22400%22 height=%22500%22 fill=%22%23D3C7BC%22/><circle cx=%22200%22 cy=%22185%22 r=%2272%22 fill=%22%236D5C4D%22/><path d=%22M85 430 C85 330, 315 330, 315 430 Z%22 fill=%22%23514135%22/><text x=%22200%22 y=%22472%22 font-family=%22sans-serif%22 font-size=%2218%22 fill=%22%232E221B%22 text-anchor=%22middle%22>pp.jpeg</text></svg>'"
+              />
+              <div class="profile-floating-pill rounded-4 d-flex align-items-center justify-content-between px-3 py-2">
+                <div>
+                  <div class="fw-bold small">Galang Garneta</div>
+                  <div class="pill-sub">SMKN 1 Blitar • IT Enthusiast</div>
+                </div>
+                <span class="badge rounded-pill pill-badge">IT & Web</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       4. RUNNING TEXT BERITA TV
+       ========================================================= -->
+  <div class="tv-ticker-bar d-flex align-items-stretch overflow-hidden" role="region" aria-label="Running News Ticker">
+    <div class="tv-ticker-label d-flex align-items-center gap-2 px-3 py-2 fw-bold text-uppercase">
+      <span class="live-dot rounded-circle"></span>
+      <span data-i18n="ticker_label">INFO TERKINI</span>
+    </div>
+    <div class="tv-marquee-track d-flex align-items-center overflow-hidden w-100">
+      <div class="tv-marquee-content py-2" id="tickerContent">
+        <span class="tv-news-item">
+          <strong class="me-2 ticker-tag">[PROFIL]</strong>
+          <span data-i18n="tick_1">Galang Garneta — Siswa Kelas 11 SMKN 1 Blitar dengan fokus pada Networking & Web Development</span>
+          <span class="tv-news-sep">•</span>
+        </span>
+        <span class="tv-news-item">
+          <strong class="me-2 ticker-tag">[KEAHLIAN]</strong>
+          <span data-i18n="tick_2">Konfigurasi Cisco VLAN, MikroTik dengan Winbox, Database, Hardware & Pengembangan Web Bootstrap</span>
+          <span class="tv-news-sep">•</span>
+        </span>
+        <span class="tv-news-item">
+          <strong class="me-2 ticker-tag">[PROJEK WEB]</strong>
+          <span data-i18n="tick_3">Kas Ku PRO, Aplikasi Kasir Sederhana v2, dan Smart Laundry kini tersedia di GitHub Pages</span>
+          <span class="tv-news-sep">•</span>
+        </span>
+        <span class="tv-news-item">
+          <strong class="me-2 ticker-tag">[ORGANISASI]</strong>
+          <span data-i18n="tick_4">Ketua Sahabat Puskata Periode 2023/2024 — Aktif berkontribusi dalam literasi & teknologi</span>
+          <span class="tv-news-sep">•</span>
+        </span>
+
+        <!-- Duplikasi untuk animasi berjalan mulus -->
+        <span class="tv-news-item">
+          <strong class="me-2 ticker-tag">[PROFIL]</strong>
+          <span data-i18n="tick_1">Galang Garneta — Siswa Kelas 11 SMKN 1 Blitar dengan fokus pada Networking & Web Development</span>
+          <span class="tv-news-sep">•</span>
+        </span>
+        <span class="tv-news-item">
+          <strong class="me-2 ticker-tag">[KEAHLIAN]</strong>
+          <span data-i18n="tick_2">Konfigurasi Cisco VLAN, MikroTik dengan Winbox, Database, Hardware & Pengembangan Web Bootstrap</span>
+          <span class="tv-news-sep">•</span>
+        </span>
+        <span class="tv-news-item">
+          <strong class="me-2 ticker-tag">[PROJEK WEB]</strong>
+          <span data-i18n="tick_3">Kas Ku PRO, Aplikasi Kasir Sederhana v2, dan Smart Laundry kini tersedia di GitHub Pages</span>
+          <span class="tv-news-sep">•</span>
+        </span>
+        <span class="tv-news-item">
+          <strong class="me-2 ticker-tag">[ORGANISASI]</strong>
+          <span data-i18n="tick_4">Ketua Sahabat Puskata Periode 2023/2024 — Aktif berkontribusi dalam literasi & teknologi</span>
+          <span class="tv-news-sep">•</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       5. ABOUT ME (BOOTSTRAP CARD)
+       ========================================================= -->
+  <section id="about" class="py-5">
+    <div class="container py-3">
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="card about-card rounded-4 shadow-sm border">
+            <div class="card-body p-4 p-md-5">
+              <p class="section-subtitle text-uppercase fw-bold small mb-1" data-i18n="about_sub">Tentang Saya</p>
+              <h2 class="section-heading fw-bold mb-2" data-i18n="about_title">Mengenal Galang Garneta</h2>
+              <div class="divider-line rounded-pill my-3"></div>
+              <p class="mb-3 about-p1" data-i18n="about_p1">
+                Halo! Saya <strong>Galang Garneta</strong>, seorang siswa <strong>kelas 11 SMKN 1 Blitar</strong> dan pemuda yang memiliki minat mendalam di bidang <strong>Teknologi Informasi (IT)</strong>.
+              </p>
+              <p class="mb-0 about-p2" data-i18n="about_p2">
+                Saya senang mengeksplorasi bagaimana infrastruktur jaringan bekerja—mulai dari perancangan topologi VLAN di Cisco dan konfigurasi MikroTik dengan Winbox—hingga membangun aplikasi web responsif menggunakan Bootstrap untuk membantu pencatatan keuangan maupun operasional usaha.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. PROJEK SAYA (BOOTSTRAP GRID + CARDS + RATIO)
+       ========================================================= -->
+  <section id="projects" class="py-5 bg-sand-soft">
+    <div class="container py-3">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
+        <div>
+          <p class="section-subtitle text-uppercase fw-bold small mb-1" data-i18n="proj_sub">Karya & Eksperimen</p>
+          <h2 class="section-heading fw-bold mb-0" data-i18n="proj_title">Projek Saya</h2>
+          <div class="divider-line rounded-pill mt-3 mb-0"></div>
+        </div>
+        <!-- Filter Projek -->
+        <div class="d-flex flex-wrap gap-2 mt-3 mt-md-0" role="group" aria-label="Filter Projek">
+          <button type="button" class="btn filter-btn rounded-pill px-3 active" onclick="filterProjects('all', this)" data-i18n="filter_all">Semua (5)</button>
+          <button type="button" class="btn filter-btn rounded-pill px-3" onclick="filterProjects('web', this)" data-i18n="filter_web">Web Apps (3)</button>
+          <button type="button" class="btn filter-btn rounded-pill px-3" onclick="filterProjects('net', this)" data-i18n="filter_net">Networking & Database (2)</button>
+        </div>
+      </div>
+
+      <div class="row g-4" id="projectGrid">
+        <!-- PROJEK 1: KAS KU PRO -->
+        <div class="col-md-6 col-lg-4 project-item" data-category="web">
+          <div class="card project-card h-100 rounded-4 shadow-sm overflow-hidden">
+            <div class="ratio ratio-16x9 project-thumb-wrap" onclick="openLightbox('kas.jpeg', 'Kas Ku PRO - Pencatat Keuangan')">
+              <img
+                src="kas.jpeg"
+                class="object-fit-cover"
+                alt="Kas Ku PRO - Pencatat Keuangan"
+                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22375%22><rect width=%22600%22 height=%22375%22 fill=%22%23D3C7BC%22/><text x=%22300%22 y=%22195%22 font-family=%22sans-serif%22 font-size=%2222%22 fill=%22%232E221B%22 text-anchor=%22middle%22>kas.jpeg — Kas Ku PRO</text></svg>'"
+              />
+              <div>
+                <span class="badge rounded-pill project-category-badge m-2">Web Development</span>
+              </div>
+            </div>
+            <div class="card-body p-4 d-flex flex-column">
+              <h3 class="h5 fw-bold mb-2" data-i18n="proj_kas_title">Kas Ku PRO - Pencatat Keuangan</h3>
+              <p class="small text-muted-earth flex-grow-1" data-i18n="proj_kas_desc">
+                Aplikasi web pengatur arus keuangan masuk dan keluar untuk memantau saldo, pemasukan, dan pengeluaran secara terstruktur.
+              </p>
+              <div class="d-flex gap-2 mt-3">
+                <a href="https://galanggarneta.github.io/web-accounting-kasku-pro/" target="_blank" rel="noopener" class="btn btn-earth-primary rounded-3 flex-grow-1">
+                  <i class="bi bi-box-arrow-up-right me-1"></i>
+                  <span data-i18n="btn_demo">Demo Live</span>
+                </a>
+                <a href="https://github.com/galanggarneta/web-accounting-kasku-pro" target="_blank" rel="noopener" class="btn btn-earth-outline rounded-3">
+                  <i class="bi bi-github me-1"></i> Repo
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJEK 2: APLIKASI KASIR SEDERHANA -->
+        <div class="col-md-6 col-lg-4 project-item" data-category="web">
+          <div class="card project-card h-100 rounded-4 shadow-sm overflow-hidden">
+            <div class="ratio ratio-16x9 project-thumb-wrap" onclick="openLightbox('kasir.jpeg', 'Aplikasi Kasir Sederhana')">
+              <img
+                src="kasir.jpeg"
+                class="object-fit-cover"
+                alt="Aplikasi Kasir Sederhana"
+                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22375%22><rect width=%22600%22 height=%22375%22 fill=%22%23BEB0A3%22/><text x=%22300%22 y=%22195%22 font-family=%22sans-serif%22 font-size=%2222%22 fill=%22%232E221B%22 text-anchor=%22middle%22>kasir.jpeg — Aplikasi Kasir</text></svg>'"
+              />
+              <div>
+                <span class="badge rounded-pill project-category-badge m-2">Web Development</span>
+              </div>
+            </div>
+            <div class="card-body p-4 d-flex flex-column">
+              <h3 class="h5 fw-bold mb-2" data-i18n="proj_kasir_title">Aplikasi Kasir Sederhana</h3>
+              <p class="small text-muted-earth flex-grow-1" data-i18n="proj_kasir_desc">
+                Sistem Point of Sale (POS) berbasis web untuk menghitung transaksi penjualan, keranjang belanja, dan total pembayaran dengan cepat.
+              </p>
+              <div class="d-flex gap-2 mt-3">
+                <a href="https://galanggarneta.github.io/aplikasi-kasir-sederhana-v2/" target="_blank" rel="noopener" class="btn btn-earth-primary rounded-3 flex-grow-1">
+                  <i class="bi bi-box-arrow-up-right me-1"></i>
+                  <span data-i18n="btn_demo">Demo Live</span>
+                </a>
+                <a href="https://github.com/galanggarneta/aplikasi-kasir-sederhana-v2" target="_blank" rel="noopener" class="btn btn-earth-outline rounded-3">
+                  <i class="bi bi-github me-1"></i> Repo
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJEK 3: APLIKASI SMART LAUNDRY -->
+        <div class="col-md-6 col-lg-4 project-item" data-category="web">
+          <div class="card project-card h-100 rounded-4 shadow-sm overflow-hidden">
+            <div class="ratio ratio-16x9 project-thumb-wrap" onclick="openLightbox('sl.jpeg', 'Aplikasi Smart Laundry')">
+              <img
+                src="sl.jpeg"
+                class="object-fit-cover"
+                alt="Aplikasi Smart Laundry"
+                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22375%22><rect width=%22600%22 height=%22375%22 fill=%22%23D3C7BC%22/><text x=%22300%22 y=%22195%22 font-family=%22sans-serif%22 font-size=%2222%22 fill=%22%232E221B%22 text-anchor=%22middle%22>sl.jpeg — Smart Laundry</text></svg>'"
+              />
+              <div>
+                <span class="badge rounded-pill project-category-badge m-2">Web Development</span>
+              </div>
+            </div>
+            <div class="card-body p-4 d-flex flex-column">
+              <h3 class="h5 fw-bold mb-2" data-i18n="proj_sl_title">Aplikasi Smart Laundry</h3>
+              <p class="small text-muted-earth flex-grow-1" data-i18n="proj_sl_desc">
+                Platform pengelolaan layanan laundry berbasis web untuk pencatatan pesanan pelanggan, paket cucian, dan estimasi biaya otomatis.
+              </p>
+              <div class="d-flex gap-2 mt-3">
+                <a href="https://galanggarneta.github.io/smart-laundry/" target="_blank" rel="noopener" class="btn btn-earth-primary rounded-3 flex-grow-1">
+                  <i class="bi bi-box-arrow-up-right me-1"></i>
+                  <span data-i18n="btn_demo">Demo Live</span>
+                </a>
+                <a href="https://github.com/galanggarneta/smart-laundry" target="_blank" rel="noopener" class="btn btn-earth-outline rounded-3">
+                  <i class="bi bi-github me-1"></i> Repo
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJEK 4: TOPOLOGI VLAN -->
+        <div class="col-md-6 col-lg-6 project-item" data-category="net">
+          <div class="card project-card h-100 rounded-4 shadow-sm overflow-hidden">
+            <div class="ratio ratio-16x9 project-thumb-wrap" onclick="openLightbox('topog.jpeg', 'Topologi VLAN')">
+              <img
+                src="topog.jpeg"
+                class="object-fit-cover"
+                alt="Topologi VLAN"
+                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22375%22><rect width=%22600%22 height=%22375%22 fill=%22%23BEB0A3%22/><text x=%22300%22 y=%22195%22 font-family=%22sans-serif%22 font-size=%2222%22 fill=%22%232E221B%22 text-anchor=%22middle%22>topog.jpeg — Topologi VLAN</text></svg>'"
+              />
+              <div>
+                <span class="badge rounded-pill project-category-badge m-2">Networking • Cisco / MikroTik</span>
+              </div>
+            </div>
+            <div class="card-body p-4 d-flex flex-column">
+              <h3 class="h5 fw-bold mb-2" data-i18n="proj_vlan_title">Topologi VLAN</h3>
+              <p class="small text-muted-earth flex-grow-1" data-i18n="proj_vlan_desc">
+                Perancangan dan implementasi segmentasi jaringan Virtual LAN (VLAN), konfigurasi Trunking, serta Inter-VLAN Routing untuk keamanan dan efisiensi trafik jaringan.
+              </p>
+              <div class="mt-3 d-grid">
+                <button type="button" class="btn btn-earth-outline rounded-3" onclick="openLightbox('topog.jpeg', 'Topologi VLAN')">
+                  <i class="bi bi-arrows-fullscreen me-1"></i>
+                  <span data-i18n="btn_preview_img">Lihat Diagram Topologi</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJEK 5: DATABASE -->
+        <div class="col-md-6 col-lg-6 project-item" data-category="net">
+          <div class="card project-card h-100 rounded-4 shadow-sm overflow-hidden">
+            <div class="ratio ratio-16x9 project-thumb-wrap" onclick="openLightbox('database.jpeg', 'Perancangan Database')">
+              <img
+                src="database.jpeg"
+                class="object-fit-cover"
+                alt="Perancangan Database"
+                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22375%22><rect width=%22600%22 height=%22375%22 fill=%22%23D3C7BC%22/><text x=%22300%22 y=%22195%22 font-family=%22sans-serif%22 font-size=%2222%22 fill=%22%232E221B%22 text-anchor=%22middle%22>database.jpeg — Database</text></svg>'"
+              />
+              <div>
+                <span class="badge rounded-pill project-category-badge m-2">Database & Software</span>
+              </div>
+            </div>
+            <div class="card-body p-4 d-flex flex-column">
+              <h3 class="h5 fw-bold mb-2" data-i18n="proj_db_title">Perancangan & Manajemen Database</h3>
+              <p class="small text-muted-earth flex-grow-1" data-i18n="proj_db_desc">
+                Pemodelan struktur tabel relasional (ERD), normalisasi data, serta pengelolaan query untuk mendukung integritas penyimpanan data aplikasi.
+              </p>
+              <div class="mt-3 d-grid">
+                <button type="button" class="btn btn-earth-outline rounded-3" onclick="openLightbox('database.jpeg', 'Perancangan & Manajemen Database')">
+                  <i class="bi bi-arrows-fullscreen me-1"></i>
+                  <span data-i18n="btn_preview_db">Lihat Skema Database</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. SKILL SAYA (BOOTSTRAP CARDS & BADGES)
+       ========================================================= -->
+  <section id="skills" class="py-5">
+    <div class="container py-3">
+      <div class="text-center mx-auto mb-5">
+        <p class="section-subtitle text-uppercase fw-bold small mb-1" data-i18n="skill_sub">Kompetensi Teknis</p>
+        <h2 class="section-heading fw-bold" data-i18n="skill_title">Keahlian & Teknologi</h2>
+        <div class="divider-line rounded-pill mx-auto my-3"></div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Skill 1: MikroTik dengan Winbox -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card skill-card h-100 rounded-4 shadow-sm">
+            <div class="card-body p-4">
+              <div class="skill-icon rounded-3 d-flex align-items-center justify-content-center mb-3">
+                <i class="bi bi-router-fill"></i>
+              </div>
+              <h3 class="h5 fw-bold mb-2" data-i18n="sk_mikrotik_t">MikroTik dengan Winbox</h3>
+              <p class="small text-muted-earth mb-3" data-i18n="sk_mikrotik_d">
+                Konfigurasi dan manajemen RouterOS secara grafis maupun terminal menggunakan aplikasi Winbox.
+              </p>
+              <div class="d-flex flex-wrap gap-1">
+                <span class="badge skill-tag">Winbox</span>
+                <span class="badge skill-tag">RouterOS</span>
+                <span class="badge skill-tag">Hotspot Setup</span>
+                <span class="badge skill-tag">Simple Queue</span>
+                <span class="badge skill-tag">Firewall & NAT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 2: Cisco & Networking -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card skill-card h-100 rounded-4 shadow-sm">
+            <div class="card-body p-4">
+              <div class="skill-icon rounded-3 d-flex align-items-center justify-content-center mb-3">
+                <i class="bi bi-diagram-3-fill"></i>
+              </div>
+              <h3 class="h5 fw-bold mb-2" data-i18n="sk_cisco_t">Cisco & Networking</h3>
+              <p class="small text-muted-earth mb-3" data-i18n="sk_cisco_d">
+                Perancangan arsitektur jaringan lokal, segmentasi VLAN, dan routing antar segmen jaringan.
+              </p>
+              <div class="d-flex flex-wrap gap-1">
+                <span class="badge skill-tag">Cisco IOS</span>
+                <span class="badge skill-tag">Topologi VLAN</span>
+                <span class="badge skill-tag">Inter-VLAN</span>
+                <span class="badge skill-tag">Subnetting IPv4</span>
+                <span class="badge skill-tag">Packet Tracer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 3: Web Development -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card skill-card h-100 rounded-4 shadow-sm">
+            <div class="card-body p-4">
+              <div class="skill-icon rounded-3 d-flex align-items-center justify-content-center mb-3">
+                <i class="bi bi-code-square"></i>
+              </div>
+              <h3 class="h5 fw-bold mb-2" data-i18n="sk_web_t">Web Development</h3>
+              <p class="small text-muted-earth mb-3" data-i18n="sk_web_d">
+                Pengembangan antarmuka web modern, responsif, dan interaktif berbasis Bootstrap 5 yang siap dipublikasikan.
+              </p>
+              <div class="d-flex flex-wrap gap-1">
+                <span class="badge skill-tag">HTML5</span>
+                <span class="badge skill-tag">CSS3</span>
+                <span class="badge skill-tag">Bootstrap 5</span>
+                <span class="badge skill-tag">JavaScript</span>
+                <span class="badge skill-tag">GitHub Pages</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 4: Database & Software -->
+        <div class="col-md-6 col-lg-6">
+          <div class="card skill-card h-100 rounded-4 shadow-sm">
+            <div class="card-body p-4">
+              <div class="skill-icon rounded-3 d-flex align-items-center justify-content-center mb-3">
+                <i class="bi bi-database-fill-gear"></i>
+              </div>
+              <h3 class="h5 fw-bold mb-2" data-i18n="sk_db_t">Database & Software Engineering</h3>
+              <p class="small text-muted-earth mb-3" data-i18n="sk_db_d">
+                Perancangan basis data relasional serta pembuatan aplikasi bisnis seperti sistem kasir, laundry, dan pencatatan keuangan.
+              </p>
+              <div class="d-flex flex-wrap gap-1">
+                <span class="badge skill-tag">Database Design</span>
+                <span class="badge skill-tag">SQL / ERD</span>
+                <span class="badge skill-tag">Aplikasi POS / Kasir</span>
+                <span class="badge skill-tag">Web Accounting</span>
+                <span class="badge skill-tag">OS Installation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 5: Hardware & IT Support -->
+        <div class="col-md-6 col-lg-6">
+          <div class="card skill-card h-100 rounded-4 shadow-sm">
+            <div class="card-body p-4">
+              <div class="skill-icon rounded-3 d-flex align-items-center justify-content-center mb-3">
+                <i class="bi bi-pc-display"></i>
+              </div>
+              <h3 class="h5 fw-bold mb-2" data-i18n="sk_hw_t">Hardware & Infrastruktur Fisik</h3>
+              <p class="small text-muted-earth mb-3" data-i18n="sk_hw_d">
+                Perakitan komputer, troubleshooting perangkat keras, perawatan berkala, serta terminasi kabel jaringan.
+              </p>
+              <div class="d-flex flex-wrap gap-1">
+                <span class="badge skill-tag">PC Assembly</span>
+                <span class="badge skill-tag">Troubleshooting</span>
+                <span class="badge skill-tag">Crimping UTP</span>
+                <span class="badge skill-tag">Maintenance</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. SERTIFIKAT SAYA (BOOTSTRAP CARDS + RATIO)
+       ========================================================= -->
+  <section id="certificates" class="py-5 bg-sand-soft">
+    <div class="container py-3">
+      <div class="text-center mb-5">
+        <p class="section-subtitle text-uppercase fw-bold small mb-1" data-i18n="cert_sub">Pencapaian & Dedikasi</p>
+        <h2 class="section-heading fw-bold" data-i18n="cert_title">Sertifikat</h2>
+        <div class="divider-line rounded-pill mx-auto my-3"></div>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        <!-- Sertifikat 1: Sertifikat Kompetensi -->
+        <div class="col-md-6 col-lg-5">
+          <div class="card cert-card h-100 rounded-4 shadow-sm overflow-hidden" onclick="openLightbox('sertif.jpeg', 'Sertifikat Kompetensi — Galang Garneta')">
+            <div class="ratio ratio-16x9 cert-img-box">
+              <img
+                src="sertif.jpeg"
+                class="object-fit-cover"
+                alt="Sertifikat Kompetensi Galang Garneta"
+                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22410%22><rect width=%22600%22 height=%22410%22 fill=%22%23D3C7BC%22/><rect x=%2224%22 y=%2224%22 width=%22552%22 height=%22362%22 fill=%22none%22 stroke=%22%23514135%22 stroke-width=%224%22/><text x=%22300%22 y=%22210%22 font-family=%22sans-serif%22 font-size=%2222%22 fill=%22%232E221B%22 text-anchor=%22middle%22>sertif.jpeg — Sertifikat Kompetensi</text></svg>'"
+              />
+              <div class="d-flex align-items-end justify-content-end p-2">
+                <span class="badge rounded-pill cert-zoom-hint">
+                  <i class="bi bi-zoom-in me-1"></i>
+                  <span data-i18n="cert_zoom">Klik untuk perbesar</span>
+                </span>
+              </div>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h5 fw-bold mb-1" data-i18n="cert_1_t">Sertifikat Kompetensi</h3>
+              <p class="small text-muted-earth mb-0" data-i18n="cert_1_d">
+                Dokumentasi pencapaian dan partisipasi aktif Galang Garneta dalam pengembangan kompetensi diri.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sertifikat 2: Ketua Sahabat Puskata 23/24 -->
+        <div class="col-md-6 col-lg-5">
+          <div class="card cert-card h-100 rounded-4 shadow-sm overflow-hidden" onclick="openLightbox('ketua.jpeg', 'Sertifikat Ketua Sahabat Puskata 23/24')">
+            <div class="ratio ratio-16x9 cert-img-box">
+              <img
+                src="ketua.jpeg"
+                class="object-fit-cover"
+                alt="Sertifikat Ketua Sahabat Puskata 23/24"
+                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22410%22><rect width=%22600%22 height=%22410%22 fill=%22%23BEB0A3%22/><rect x=%2224%22 y=%2224%22 width=%22552%22 height=%22362%22 fill=%22none%22 stroke=%22%23514135%22 stroke-width=%224%22/><text x=%22300%22 y=%22210%22 font-family=%22sans-serif%22 font-size=%2220%22 fill=%22%232E221B%22 text-anchor=%22middle%22>ketua.jpeg — Ketua Sahabat Puskata 23/24</text></svg>'"
+              />
+              <div class="d-flex align-items-end justify-content-end p-2">
+                <span class="badge rounded-pill cert-zoom-hint">
+                  <i class="bi bi-zoom-in me-1"></i>
+                  <span data-i18n="cert_zoom">Klik untuk perbesar</span>
+                </span>
+              </div>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h5 fw-bold mb-1" data-i18n="cert_2_t">Sertifikat Ketua Sahabat Puskata 23/24</h3>
+              <p class="small text-muted-earth mb-0" data-i18n="cert_2_d">
+                Sertifikat kepemimpinan sebagai Ketua Sahabat Puskata periode 2023/2024.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       9. KONTAK (BOOTSTRAP CARDS)
+       ========================================================= -->
+  <section id="contact" class="py-5">
+    <div class="container py-3">
+      <div class="text-center mb-5">
+        <p class="section-subtitle text-uppercase fw-bold small mb-1" data-i18n="contact_sub">Mari Terhubung</p>
+        <h2 class="section-heading fw-bold" data-i18n="contact_title">Kontak & Sosial Media</h2>
+        <div class="divider-line rounded-pill mx-auto my-3"></div>
+        <p class="text-muted-earth mx-auto contact-desc" data-i18n="contact_desc">
+          Tertarik berdiskusi seputar projek web development, jaringan Cisco/MikroTik, atau kolaborasi lainnya? Silakan hubungi saya melalui kanal berikut.
+        </p>
+      </div>
+
+      <div class="row g-3 justify-content-center">
+        <!-- Email -->
+        <div class="col-md-6 col-lg-5">
+          <div class="card contact-card h-100 rounded-4 shadow-sm">
+            <div class="card-body p-4 d-flex align-items-center justify-content-between gap-2">
+              <a href="mailto:garnetagalang7@gmail.com" class="d-flex align-items-center gap-3 text-decoration-none text-reset overflow-hidden">
+                <div class="contact-icon-wrap rounded-3 d-flex align-items-center justify-content-center flex-shrink-0">
+                  <i class="bi bi-envelope-fill"></i>
+                </div>
+                <div class="overflow-hidden">
+                  <div class="small fw-bold text-uppercase text-muted-earth">Email</div>
+                  <div class="fw-bold text-truncate">garnetagalang7@gmail.com</div>
+                </div>
+              </a>
+              <button type="button" class="btn btn-sm btn-earth-outline rounded-3 flex-shrink-0" onclick="copyEmail()" title="Salin Email">
+                <i class="bi bi-clipboard"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instagram -->
+        <div class="col-md-6 col-lg-5">
+          <a href="https://www.instagram.com/glg_grnt?srtk=MTZycXg2dnV5YXQ3YQ==" target="_blank" rel="noopener" class="card contact-card h-100 rounded-4 shadow-sm text-decoration-none">
+            <div class="card-body p-4 d-flex align-items-center gap-3">
+              <div class="contact-icon-wrap rounded-3 d-flex align-items-center justify-content-center flex-shrink-0">
+                <i class="bi bi-instagram"></i>
+              </div>
+              <div>
+                <div class="small fw-bold text-uppercase text-muted-earth">Instagram</div>
+                <div class="fw-bold">@glg_grnt</div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- GitHub -->
+        <div class="col-md-6 col-lg-5">
+          <a href="https://github.com/galanggarneta" target="_blank" rel="noopener" class="card contact-card h-100 rounded-4 shadow-sm text-decoration-none">
+            <div class="card-body p-4 d-flex align-items-center gap-3">
+              <div class="contact-icon-wrap rounded-3 d-flex align-items-center justify-content-center flex-shrink-0">
+                <i class="bi bi-github"></i>
+              </div>
+              <div>
+                <div class="small fw-bold text-uppercase text-muted-earth">GitHub Profile</div>
+                <div class="fw-bold">github.com/galanggarneta</div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Linktree -->
+        <div class="col-md-6 col-lg-5">
+          <a href="https://linktr.ee/GalangGarneta" target="_blank" rel="noopener" class="card contact-card h-100 rounded-4 shadow-sm text-decoration-none">
+            <div class="card-body p-4 d-flex align-items-center gap-3">
+              <div class="contact-icon-wrap rounded-3 d-flex align-items-center justify-content-center flex-shrink-0">
+                <i class="bi bi-link-45deg"></i>
+              </div>
+              <div>
+                <div class="small fw-bold text-uppercase text-muted-earth">Linktree</div>
+                <div class="fw-bold">linktr.ee/GalangGarneta</div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       10. FOOTER
+       ========================================================= -->
+  <footer class="py-4 text-center">
+    <div class="container">
+      <div class="font-serif-title fs-4 fw-bold text-white mb-1">GALANG GARNETA</div>
+      <p class="small mb-0" data-i18n="footer_copy">
+        © 2026 Galang Garneta • Siswa Kelas 11 SMKN 1 Blitar. Dibangun dengan Bootstrap 5.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL LIGHTBOX BOOTSTRAP 5
+       ========================================================= -->
+  <div class="modal fade" id="imageLightboxModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content modal-content-earth rounded-4 shadow-lg">
+        <div class="modal-header border-bottom-0">
+          <h5 class="modal-title fw-bold" id="lightboxTitle">Preview</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center pt-0">
+          <img id="lightboxImg" src="" alt="Preview" class="img-fluid rounded-4 border lightbox-img-preview" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi Bootstrap 5 -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3 toast-container-custom">
+    <div id="copyToast" class="toast align-items-center border-0 rounded-3 toast-earth shadow" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" data-i18n="toast_copied">
+          Alamat email berhasil disalin ke clipboard!
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>
