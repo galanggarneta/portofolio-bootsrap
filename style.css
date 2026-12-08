@@ -16,18 +16,19 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
   background-color: var(--cream-100);
   color: var(--espresso-950);
-  overflow-x: hidden;
-  position: relative;
+  overflow-x: clip;
 }
 
 body.lock-scroll {
   overflow: hidden;
+  height: 100vh;
 }
 
 h1, h2, .font-serif-title {
@@ -605,6 +606,16 @@ footer {
   opacity: 0;
   visibility: hidden;
   transform: translateY(40px) scale(0.9);
+}
+
+@media (max-width: 575.98px) {
+  .scroll-popup-card {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    width: auto;
+    max-width: none;
+  }
 }
 
 .scroll-popup-badge {
