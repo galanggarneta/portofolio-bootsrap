@@ -2,6 +2,7 @@
    0. REGISTRASI PLUGIN GSAP & SCROLLTRIGGER
    ========================================================= */
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 /* =========================================================
    1. TOMBOL "MULAI" MAINAN (BERGERAK SAAT KURSOR MENDEKAT)
@@ -79,7 +80,11 @@ startScreen.addEventListener('mousemove', (e) => {
 function enterPortfolio() {
   startScreen.classList.add('hide-splash');
   document.body.classList.remove('lock-scroll');
-  initGsapScrollEffects();
+
+  // Beri jeda singkat agar browser HP selesai menghitung tinggi layar sebelum ScrollTrigger aktif
+  setTimeout(() => {
+    initGsapScrollEffects();
+  }, 150);
 }
 
 /* =========================================================
@@ -120,23 +125,25 @@ closeScrollPopupBtn.addEventListener('click', dismissScrollPopup);
 function initGsapScrollEffects() {
   ScrollTrigger.refresh();
 
-  // Pop-up "Halo Pengunjung!" hanya muncul SATU KALI saat scroll melewati 10%
+  // Pop-up "Halo Pengunjung!" muncul SATU KALI saat progress scroll halaman mencapai 10%
   ScrollTrigger.create({
-    trigger: document.documentElement,
-    start: () => `${(document.documentElement.scrollHeight - window.innerHeight) * 0.1} top`,
-    once: true,
-    onEnter: () => {
-      showScrollPopup();
+    trigger: document.body,
+    start: 'top top',
+    end: 'bottom bottom',
+    onUpdate: (self) => {
+      if (self.progress >= 0.1 && !hasPopupShown) {
+        showScrollPopup();
+      }
     }
   });
 
-  // Animasi kartu konten tetap berulang setiap kali scroll naik & turun
+  // Animasi kartu konten tetap berulang setiap kali scroll naik & turun (Desktop & HP)
   gsap.utils.toArray('.about-card, .project-card, .skill-card, .cert-card').forEach((card) => {
     gsap.set(card, { y: 28, opacity: 0 });
 
     ScrollTrigger.create({
       trigger: card,
-      start: 'top 88%',
+      start: 'top 92%',
       onEnter: () => {
         gsap.to(card, {
           y: 0,
