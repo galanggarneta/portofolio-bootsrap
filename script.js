@@ -1,4 +1,9 @@
 /* =========================================================
+   0. REGISTRASI PLUGIN GSAP & SCROLLTRIGGER
+   ========================================================= */
+gsap.registerPlugin(ScrollTrigger);
+
+/* =========================================================
    1. TOMBOL "MULAI" MAINAN (BERGERAK SAAT KURSOR MENDEKAT)
    ========================================================= */
 const startScreen = document.getElementById('start-screen');
@@ -74,10 +79,83 @@ startScreen.addEventListener('mousemove', (e) => {
 function enterPortfolio() {
   startScreen.classList.add('hide-splash');
   document.body.classList.remove('lock-scroll');
+  initGsapScrollEffects();
 }
 
 /* =========================================================
-   2. AUTO-SCROLL REEL BIDANG KEAHLIAN (OTOMATIS TANPA SCROLL)
+   2. GSAP POP-UP 10% (SEKALI SAJA) & ANIMASI KARTU (BERULANG)
+   ========================================================= */
+const scrollPopup = document.getElementById('scrollPopup');
+const closeScrollPopupBtn = document.getElementById('closeScrollPopup');
+let hasPopupShown = false;
+
+function showScrollPopup() {
+  if (hasPopupShown) return;
+  hasPopupShown = true;
+
+  gsap.to(scrollPopup, {
+    autoAlpha: 1,
+    y: 0,
+    scale: 1,
+    duration: 0.65,
+    ease: 'back.out(1.7)',
+    overwrite: true
+  });
+}
+
+function dismissScrollPopup() {
+  hasPopupShown = true;
+  gsap.to(scrollPopup, {
+    autoAlpha: 0,
+    y: 30,
+    scale: 0.92,
+    duration: 0.35,
+    ease: 'power2.in',
+    overwrite: true
+  });
+}
+
+closeScrollPopupBtn.addEventListener('click', dismissScrollPopup);
+
+function initGsapScrollEffects() {
+  ScrollTrigger.refresh();
+
+  // Pop-up "Halo Pengunjung!" hanya muncul SATU KALI saat scroll melewati 10%
+  ScrollTrigger.create({
+    trigger: document.documentElement,
+    start: () => `${(document.documentElement.scrollHeight - window.innerHeight) * 0.1} top`,
+    once: true,
+    onEnter: () => {
+      showScrollPopup();
+    }
+  });
+
+  // Animasi kartu konten tetap berulang setiap kali scroll naik & turun
+  gsap.utils.toArray('.about-card, .project-card, .skill-card, .cert-card').forEach((card) => {
+    gsap.set(card, { y: 28, opacity: 0 });
+
+    ScrollTrigger.create({
+      trigger: card,
+      start: 'top 88%',
+      onEnter: () => {
+        gsap.to(card, {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          ease: 'power2.out',
+          overwrite: true,
+          onComplete: () => gsap.set(card, { clearProps: 'transform' })
+        });
+      },
+      onLeaveBack: () => {
+        gsap.set(card, { y: 28, opacity: 0, overwrite: true });
+      }
+    });
+  });
+}
+
+/* =========================================================
+   3. AUTO-SCROLL REEL BIDANG KEAHLIAN (OTOMATIS TANPA SCROLL)
    ========================================================= */
 const reelContainer = document.getElementById('expertiseReel');
 const reelDots = document.querySelectorAll('.reel-dot');
@@ -142,7 +220,7 @@ window.addEventListener('resize', () => {
 startAutoReel();
 
 /* =========================================================
-   3. FILTER PROJEK INTERAKTIF
+   4. FILTER PROJEK INTERAKTIF
    ========================================================= */
 function filterProjects(category, btn) {
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -155,10 +233,12 @@ function filterProjects(category, btn) {
       item.style.display = 'none';
     }
   });
+
+  ScrollTrigger.refresh();
 }
 
 /* =========================================================
-   4. LIGHTBOX MODAL BOOTSTRAP 5
+   5. LIGHTBOX MODAL BOOTSTRAP 5
    ========================================================= */
 function openLightbox(imgSrc, titleText) {
   const modalImg = document.getElementById('lightboxImg');
@@ -170,7 +250,7 @@ function openLightbox(imgSrc, titleText) {
 }
 
 /* =========================================================
-   5. SALIN EMAIL DENGAN TOAST BOOTSTRAP 5
+   6. SALIN EMAIL DENGAN TOAST BOOTSTRAP 5
    ========================================================= */
 function copyEmail() {
   navigator.clipboard.writeText('garnetagalang7@gmail.com').then(() => {
@@ -181,7 +261,7 @@ function copyEmail() {
 }
 
 /* =========================================================
-   6. SISTEM 3 BAHASA (INDONESIA, ENGLISH, & 日本語)
+   7. SISTEM 3 BAHASA (INDONESIA, ENGLISH, & 日本語)
    ========================================================= */
 let currentLang = 'id';
 
@@ -257,7 +337,12 @@ const translations = {
     contact_sub: 'Mari Terhubung',
     contact_title: 'Kontak & Sosial Media',
     contact_desc: 'Tertarik berdiskusi seputar projek web development, jaringan Cisco/MikroTik, atau kolaborasi lainnya? Silakan hubungi saya melalui kanal berikut.',
-    footer_copy: '© 2026 Galang Garneta • Siswa Kelas 11 SMKN 1 Blitar. Dibangun dengan Bootstrap 5.',
+    footer_copy: '© 2026 Galang Garneta • Siswa Kelas 11 SMKN 1 Blitar. Dibangun dengan Bootstrap 5 & GSAP.',
+    popup_badge: 'Halo Pengunjung!',
+    popup_title: 'Tertarik dengan Karya IT & Web Saya?',
+    popup_desc: 'Langsung cek koleksi projek Cisco, MikroTik, dan Web Bootstrap saya atau terhubung sekarang!',
+    popup_cta_proj: 'Lihat Projek',
+    popup_cta_contact: 'Kontak',
     toast_copied: 'Alamat email berhasil disalin ke clipboard!'
   },
   en: {
@@ -331,7 +416,12 @@ const translations = {
     contact_sub: 'Let’s Connect',
     contact_title: 'Contact & Social Media',
     contact_desc: 'Interested in discussing web development projects, Cisco/MikroTik networking, or collaborations? Reach out through any channel below.',
-    footer_copy: '© 2026 Galang Garneta • 11th Grade Student at SMKN 1 Blitar. Built with Bootstrap 5.',
+    footer_copy: '© 2026 Galang Garneta • 11th Grade Student at SMKN 1 Blitar. Built with Bootstrap 5 & GSAP.',
+    popup_badge: 'Hello Visitor!',
+    popup_title: 'Interested in My IT & Web Works?',
+    popup_desc: 'Explore my Cisco, MikroTik, and Bootstrap web projects or get in touch right away!',
+    popup_cta_proj: 'View Projects',
+    popup_cta_contact: 'Contact',
     toast_copied: 'Email address copied to clipboard!'
   },
   ja: {
@@ -405,7 +495,12 @@ const translations = {
     contact_sub: 'つながりましょう',
     contact_title: '連絡先＆SNS',
     contact_desc: 'Web開発プロジェクト、Cisco/MikroTikネットワーク構築、またはコラボレーションのご相談は、以下の連絡先よりお気軽にご連絡ください。',
-    footer_copy: '© 2026 Galang Garneta • SMKN 1 Blitar 11年生. Bootstrap 5 で構築。',
+    footer_copy: '© 2026 Galang Garneta • SMKN 1 Blitar 11年生. Bootstrap 5 & GSAP で構築。',
+    popup_badge: 'ようこそ！',
+    popup_title: 'IT・Web制作にご興味がありますか？',
+    popup_desc: 'Cisco、MikroTik、Bootstrap Webプロジェクトをぜひご覧ください！',
+    popup_cta_proj: '実績を見る',
+    popup_cta_contact: '連絡先',
     toast_copied: 'メールアドレスをクリップボードにコピーしました！'
   }
 };
