@@ -590,6 +590,29 @@ footer {
   border-top: 3px solid var(--mocha-700);
 }
 
+/* =========================================================
+   6. GSAP 10% SCROLL POP-UP, MODAL & TOAST
+   ========================================================= */
+.scroll-popup-card {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: calc(100% - 48px);
+  max-width: 355px;
+  z-index: 1060;
+  background-color: var(--cream-100);
+  border: 2px solid var(--mocha-700) !important;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(40px) scale(0.9);
+}
+
+.scroll-popup-badge {
+  background-color: var(--espresso-950);
+  color: var(--cream-100);
+  font-size: 0.72rem;
+}
+
 .modal-content-earth {
   background-color: var(--cream-100);
   border: 1px solid var(--sand-400);
