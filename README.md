@@ -3,9 +3,8 @@
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Bootstrap 5](https://img.shields.io/badge/Bootstrap_5.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
-![Multilingual](https://img.shields.io/badge/Bahasa-ID_%7C_EN_%7C_JP-514135?style=for-the-badge)
-
+![Bootstrap 5](https://img.shields.io/badge/Bootstrap%205-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
+![Multilingual](https://img.shields.io/badge/Bahasa-ID%20--%20EN%20--%20JP-514135?style=for-the-badge)
 ## Deskripsi Project
 
 Website portofolio digital interaktif milik **Galang Garneta** (Siswa Kelas 11 SMKN 1 Blitar) yang dirancang untuk menampilkan profil, rekam jejak keahlian, sertifikasi, serta karya di bidang **Networking** dan **Web Development**. 
